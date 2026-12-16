@@ -119,23 +119,242 @@ hr { border: 0; border-top: 4px solid var(--border); margin: 0; }
   .position { font-size: min(3.333vw, 5vh); }
   .contact { gap: 12px; }
 }
-/* Small-window fallback, not a finalized mobile design. */
-@media (max-width: 800px) {
-  .site-header { height: auto; min-height: 70px; padding: 16px; align-items: center; }
-  .site-header nav { gap: 8px; }
-  .site-header nav a { width: auto; font-size: 14px; }
-  .landing { height: auto; overflow: visible; }
+/* 7. Shared responsive elements */
+.mobile-menu-toggle, .mobile-drawer, .landing-footer,
+.responsive-project-divider, .detail-mobile-copy { display: none; }
+
+/* The Figma image is a checkerboard placeholder, not a finished project. */
+.image-placeholder {
+  background-color: #f7f7f7;
+  background-image: conic-gradient(#e9e9e9 25%, #f7f7f7 0 50%, #e9e9e9 0 75%, #f7f7f7 0);
+  background-size: 80px 80px;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+}
+.menu-button span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -8px currentColor, 0 8px currentColor;
+}
+.close-button span { position: relative; width: 22px; height: 22px; }
+.close-button span::before, .close-button span::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close-button span::after { transform: rotate(-45deg); }
+.mobile-menu-toggle { display: none; }
+
+/* 8. Tablet portrait and medium screens.
+   Match the 768 x 1024 Figma frame; use normal page scrolling. */
+@media (max-width: 900px), (max-width: 1180px) and (orientation: portrait) {
+  html { scroll-padding-top: 76px; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--background);
+    height: 74px;
+    padding: 16px 40px;
+    align-items: center;
+  }
+  .site-header nav a { border-width: 2px; }
+  .landing { height: auto; overflow: visible; display: block; }
   .landing-main { display: block; }
-  .profile { border-right: 0; border-bottom: 4px solid var(--border); padding: 40px 24px; gap: 24px; }
-  .profile h1 { font-size: clamp(42px, 12vw, 90px); }
-  .position { font-size: clamp(18px, 5vw, 32px); }
+  .profile {
+    width: 100%;
+    padding: 38px max(40px, calc((100% - 617px) / 2)) 64px;
+    gap: 48px;
+    border-right: 0;
+    border-bottom: 4px solid var(--border);
+  }
+  .position { order: -1; font-size: 24px; margin-bottom: -32px; }
+  .profile h1 {
+    display: block;
+    font-size: clamp(40px, 11.458vw, 88px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .accent-line { width: 224px; height: 5px; }
+  .contact {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: max-content max-content;
+    justify-content: space-between;
+    gap: 20px 28px;
+    font-size: 18px;
+  }
   .work-scroll { overflow: visible; }
-  .project-list, .quick-mail { width: 90%; padding-top: 40px; padding-bottom: 40px; }
-  .project-content { gap: 40px; padding-top: 40px; }
-  .project-heading { margin-bottom: -16px; }
-  .project-heading h1 { font-size: 56px; }
-  .project-info, .project-detail, .project-shorts { flex-direction: column; }
-  .project-info p, .project-detail .image-placeholder, .project-shorts figure { width: 100%; }
+  .project-list { width: min(668px, calc(100% - 100px)); padding: 64px 0 80px; gap: 48px; }
+  .quick-mail { width: min(600px, calc(100% - 80px)); padding: 80px 0; }
+  .landing-footer {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 64px;
+  }
+  .landing-footer a { display: flex; align-items: center; gap: 32px; }
+  .project-content { width: calc(100% - 80px); padding: 38px 0 80px; gap: 80px; }
+  .project-heading { gap: 16px; margin-bottom: -16px; }
+  .project-heading p { font-size: 24px; }
+  .project-heading h1 { font-size: 48px; }
+  .project-info h2 { flex: 0 0 34%; }
+  .project-info p { flex: 1; width: auto; }
+  .desktop-project-divider { display: none; }
+  .responsive-project-divider { display: block; }
+  .project-content hr { width: calc(100% + 80px); align-self: center; }
+  .project-detail .image-placeholder { width: calc((100% - 20px) / 2); }
+  .project-shorts { gap: 48px; }
+  .project-footer { padding: 0 12px; }
+}
+
+/* 9. Mobile phones: 375px design, flexible for narrower/wider devices. */
+@media (max-width: 599px) {
+  html { scroll-padding-top: 60px; }
+  body { font-size: 16px; }
+  .site-header { height: 58px; padding: 0 25px; font-size: 18px; }
+  .site-header nav { display: none; }
+  .mobile-menu-toggle { display: inline-flex; }
+  .profile { padding: 26px 26px 36px; gap: 20px; }
+  .position { font-size: 16px; font-weight: 500; margin-bottom: -12px; }
+  .profile h1 { font-size: clamp(26px, 9.6vw, 36px); font-weight: 700; line-height: 1.15; }
+  .accent-line { width: 104px; height: 5px; }
+  .contact { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .contact > div { gap: 20px; }
+  .contact > .contact-email, .contact > .contact-web { display: none; }
+  .project-list { width: calc(100% - 55px); padding: 28px 0 48px; gap: 48px; }
+  .project-card h2 { font-size: 18px; font-weight: 500; }
+  .project-card p { font-size: 14px; }
+  .image-placeholder { background-size: 40px 40px; }
+  .landing .mail-divider, .landing .quick-mail { display: none; }
+  .landing-footer { border-top: 4px solid var(--border); padding: 32px 0 48px; }
+  .project-content { width: calc(100% - 52px); padding: 26px 0 48px; gap: 48px; }
+  .project-heading { gap: 8px; margin-bottom: -36px; }
+  .project-heading p { font-size: 16px; font-weight: 500; }
+  .project-heading h1 { font-size: 36px; font-weight: 700; }
+  .project-info { flex-direction: column; gap: 16px; }
+  .project-info h2 { font-size: 24px; }
+  .project-info p, .project-detail p { font-size: 14px; }
+  .project-content hr { width: calc(100% + 52px); }
+  .project-detail { flex-direction: column; gap: 8px; }
+  .project-detail .image-placeholder { width: 100%; }
+  .detail-desktop-copy { display: none; }
+  .detail-mobile-copy { display: block; min-height: 64px; }
+  .project-shorts { flex-direction: column; gap: 32px; }
+  .project-shorts figure { display: flex; gap: 8px; align-items: flex-start; }
+  .project-shorts figure .image-placeholder { width: 68%; flex-shrink: 0; }
+  .project-shorts figure:first-child .image-placeholder { order: 1; }
+  .project-shorts figcaption { margin: 0; font-size: 14px; color: var(--secondary); flex: 1; min-width: 0; }
+  .project-footer { padding: 8px 0 0; gap: 10px; font-size: 16px; }
+  .project-footer a, .project-footer > span { gap: 16px; white-space: nowrap; }
+
+  /* 10. Slide-in modal, with built-in dialog focus handling. */
+  .mobile-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: min(280px, 100vw);
+    max-width: 100vw;
+    /* Fill the visible device height, including changes to the browser toolbar. */
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    animation: drawer-in 220ms ease-out;
+  }
+  .mobile-drawer::backdrop { background: rgba(3, 12, 14, 0.35); }
+  .drawer-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 58px;
+    flex-shrink: 0;
+    padding: 0 25px;
+    border-bottom: 4px solid var(--border);
+    background: var(--background);
+    z-index: 1;
+  }
+  .drawer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    gap: 48px;
+    padding: 30px 20px 48px 25px;
+  }
+  .main-page-link { align-self: flex-start; font-size: 18px; border-bottom: 2px solid var(--text); padding-bottom: 3px; }
+  .drawer-content > * { flex-shrink: 0; }
+  .drawer-content h2 { font-size: 18px; font-weight: 500; }
+  .drawer-info, .drawer-mail { display: flex; flex-direction: column; gap: 20px; }
+  .drawer-contacts { padding: 0; margin: 0; list-style: none; display: grid; gap: 16px; }
+  .drawer-contacts li { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--secondary); white-space: nowrap; }
+  .contact-icon {
+    width: 24px; height: 24px; flex-shrink: 0; border-radius: 8px;
+    background: var(--secondary); color: var(--background);
+    display: grid; place-items: center; position: relative;
+  }
+  .instagram::before { content: ""; width: 12px; height: 12px; border: 1.5px solid; border-radius: 4px; }
+  .instagram::after { content: ""; position: absolute; width: 5px; height: 5px; border: 1px solid; border-radius: 100%; }
+  .phone { font-size: 16px; }
+  .email::before { content: ""; width: 13px; height: 9px; border: 1.5px solid; border-radius: 2px; }
+  .email::after { content: ""; position: absolute; width: 8px; height: 8px; border: solid; border-width: 0 1.5px 1.5px 0; top: 5px; transform: rotate(45deg); }
+  .website::before { content: ""; width: 14px; height: 14px; border: 1.5px solid; border-radius: 100%; }
+  .website::after { content: ""; position: absolute; width: 5px; height: 14px; border: 1px solid; border-radius: 100%; }
+  .drawer-mail .mail-fields { gap: 20px; }
+  .drawer-mail input, .drawer-mail textarea { font-size: 12px; }
+  .drawer-mail textarea { height: 104px; resize: vertical; }
+  .drawer-mail .send { font-size: 16px; font-weight: 500; align-self: flex-start; }
+  body.menu-open { overflow: hidden; }
+  @keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+}
+
+/* Desktop landscape tablets keep the original two-column design. */
+@media (min-width: 901px) and (max-width: 1200px) and (orientation: landscape) {
+  .profile { padding-inline: clamp(32px, 5vw, 60px); }
+  .profile h1 { font-size: min(8.4vw, 12vh); }
+  .position { font-size: min(2.8vw, 5vh); }
+}
+
+/* Prevent overlap on extremely narrow phones. */
+@media (max-width: 350px) {
+  .site-header { padding-inline: 18px; }
+  .profile { padding-inline: 18px; }
+  .project-list, .project-content { width: calc(100% - 36px); }
+  .project-content hr { width: calc(100% + 36px); }
+  .project-footer { font-size: 14px; }
   .project-footer a, .project-footer > span { gap: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { html, .work-scroll { scroll-behavior: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .work-scroll { scroll-behavior: auto; }
+  .mobile-drawer[open] { animation: none; }
+}
