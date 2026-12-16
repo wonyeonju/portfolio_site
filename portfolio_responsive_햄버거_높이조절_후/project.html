@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 1 | Won Yeonju</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <a href="index.html">Won Yeonju</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#info">Info</a>
+      <a href="index.html#mail">Mail</a>
+    </nav>
+    <button class="icon-button menu-button mobile-menu-toggle" type="button" aria-label="Open category menu" aria-controls="mobile-menu" aria-expanded="false"><span aria-hidden="true"></span></button>
+  </header>
+  <main class="project-content">
+    <section class="project-heading">
+      <p>Project 1</p>
+      <h1>Name</h1>
+    </section>
+    <div class="image-placeholder" role="img" aria-label="Main project image placeholder"></div>
+    <hr class="desktop-project-divider">
+    <section class="project-info">
+      <h2>Keyword</h2>
+      <p>This is a section for the explanation for the project 1.<br>.<br>.<br>.<br>.<br>.<br>.<br>.</p>
+    </section>
+    <hr class="responsive-project-divider">
+    <section class="project-detail" aria-label="Project details">
+      <div class="image-placeholder" role="img" aria-label="Project detail image placeholder"></div>
+      <p>This is a section for the explanation for the project 1.<br>.<br>.<br>.<br>.<br>.<br>.<br>.</p>
+    </section>
+    <section class="project-shorts" aria-label="Additional images">
+      <figure>
+        <div class="image-placeholder" role="img" aria-label="Additional project image placeholder"></div>
+        <figcaption>Short explanation for the image</figcaption>
+      </figure>
+      <figure>
+        <div class="image-placeholder" role="img" aria-label="Additional project image placeholder"></div>
+        <figcaption>Short explanation for the image</figcaption>
+      </figure>
+    </section>
+    <hr>
+    <footer class="project-footer">
+      <!-- Other project detail pages do not exist yet. -->
+      <span aria-disabled="true">Next Project <span aria-hidden="true">→</span></span>
+      <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </main>
+  <!-- Mobile category menu: the same component appears on both pages. -->
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="Category menu">
+    <div class="drawer-header">
+      <button class="icon-button close-button" type="button" data-close-menu aria-label="Close menu"><span aria-hidden="true"></span></button>
+      <button class="icon-button menu-button" type="button" data-close-menu aria-label="Close category menu"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="drawer-content">
+      <a class="main-page-link" href="index.html#top">← To Main Page</a>
+      <section class="drawer-info" aria-label="Info">
+        <h2>Info</h2>
+        <ul class="drawer-contacts">
+          <li><span class="contact-icon instagram" aria-hidden="true"></span>@your.username</li>
+          <li><span class="contact-icon phone" aria-hidden="true">☎</span>+82 10-xxxx-xxxx</li>
+          <li><span class="contact-icon email" aria-hidden="true"></span>hello@example.com</li>
+          <li><span class="contact-icon website" aria-hidden="true"></span>www.example.com</li>
+        </ul>
+      </section>
+      <section class="drawer-mail" aria-label="Quick Mail">
+        <h2>Let’s Work Together!</h2>
+        <div class="mail-fields">
+          <input type="email" aria-label="Your email address" placeholder="Your@email.com">
+          <textarea aria-label="Your message" placeholder="Your Message"></textarea>
+        </div>
+        <button class="send" type="button" disabled title="Demo only: email sending is not connected">Send <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

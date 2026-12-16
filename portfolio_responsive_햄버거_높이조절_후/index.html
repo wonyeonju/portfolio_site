@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Won Yeonju | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="landing">
+  <header class="site-header">
+    <a href="#top">Won Yeonju</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#info">Info</a>
+      <a href="#mail">Mail</a>
+    </nav>
+    <button class="icon-button menu-button mobile-menu-toggle" type="button" aria-label="Open category menu" aria-controls="mobile-menu" aria-expanded="false"><span aria-hidden="true"></span></button>
+  </header>
+  <main class="landing-main">
+    <!-- Fixed profile -->
+    <section class="profile" id="info">
+      <h1><span>WON</span> <span>YEON JU</span></h1>
+      <p class="position">BX PRODUCT DESIGNER</p>
+      <div class="accent-line" aria-hidden="true"></div>
+      <dl class="contact">
+        <div><dt>T.</dt><dd>+82 10-xxxx-xxxx</dd></div>
+        <div class="contact-email"><dt>E</dt><dd>hello@example.com</dd></div>
+        <div><dt>IG.</dt><dd>@your.username</dd></div>
+        <div class="contact-web"><dt>W.</dt><dd>www.example.com</dd></div>
+      </dl>
+    </section>
+    <!-- Only this panel scrolls -->
+    <div class="work-scroll" tabindex="0" aria-label="Projects and quick mail">
+      <section class="project-list" id="work" aria-label="Selected projects">
+        <article class="project-card">
+          <a href="project.html">
+            <div class="image-placeholder" role="img" aria-label="Project 1 image placeholder"></div>
+            <h2><span>Project 1</span><span class="card-name">Name</span></h2>
+            <p>This is the short explanation of the project 1</p>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="project.html">
+            <div class="image-placeholder" role="img" aria-label="Project 2 image placeholder"></div>
+            <h2><span>Project 2</span><span class="card-name">Name</span></h2>
+            <p>This is the short explanation of the project 2</p>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="project.html">
+            <div class="image-placeholder" role="img" aria-label="Project 3 image placeholder"></div>
+            <h2><span>Project 3</span><span class="card-name">Name</span></h2>
+            <p>This is the short explanation of the project 3</p>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="project.html">
+            <div class="image-placeholder" role="img" aria-label="Project 4 image placeholder"></div>
+            <h2><span>Project 4</span><span class="card-name">Name</span></h2>
+            <p>This is the short explanation of the project 4</p>
+          </a>
+        </article>
+      </section>
+      <hr class="mail-divider">
+      <section class="quick-mail" id="mail">
+        <div class="mail-heading">
+          <h2>Let’s Work Together!</h2>
+          <p>I’ll Reply Within 24 Hours.</p>
+        </div>
+        <div class="mail-fields">
+          <input type="email" aria-label="Your email address" placeholder="Your@email.com">
+          <textarea aria-label="Your message" placeholder="Your Message"></textarea>
+        </div>
+        <!-- Demo only: no email is sent -->
+        <button class="send" type="button" disabled title="Demo only: email sending is not connected">Send <span aria-hidden="true">→</span></button>
+      </section>
+      <footer class="landing-footer"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></footer>
+    </div>
+  </main>
+  <!-- Mobile category menu: the same component appears on both pages. -->
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="Category menu">
+    <div class="drawer-header">
+      <button class="icon-button close-button" type="button" data-close-menu aria-label="Close menu"><span aria-hidden="true"></span></button>
+      <button class="icon-button menu-button" type="button" data-close-menu aria-label="Close category menu"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="drawer-content">
+      <a class="main-page-link" href="index.html#top">← To Main Page</a>
+      <section class="drawer-info" aria-label="Info">
+        <h2>Info</h2>
+        <ul class="drawer-contacts">
+          <li><span class="contact-icon instagram" aria-hidden="true"></span>@your.username</li>
+          <li><span class="contact-icon phone" aria-hidden="true">☎</span>+82 10-xxxx-xxxx</li>
+          <li><span class="contact-icon email" aria-hidden="true"></span>hello@example.com</li>
+          <li><span class="contact-icon website" aria-hidden="true"></span>www.example.com</li>
+        </ul>
+      </section>
+      <section class="drawer-mail" aria-label="Quick Mail">
+        <h2>Let’s Work Together!</h2>
+        <div class="mail-fields">
+          <input type="email" aria-label="Your email address" placeholder="Your@email.com">
+          <textarea aria-label="Your message" placeholder="Your Message"></textarea>
+        </div>
+        <button class="send" type="button" disabled title="Demo only: email sending is not connected">Send <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
