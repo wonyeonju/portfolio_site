@@ -72,7 +72,7 @@ if (processSection) {
       output: 'Example test checklist and revision log.' }
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const intervalMs = 8000;
+  const intervalMs = 5000;
   let current = 0;
   let autoEnabled = !reducedMotion.matches;
   let hovered = false;
