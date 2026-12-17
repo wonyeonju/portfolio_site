@@ -1,0 +1,701 @@
+/* 1. Common design rules */
+* { box-sizing: border-box; }
+:root {
+  --background: #daecf1;
+  --text: #030c0e;
+  --secondary: #0e2b33;
+  --border: #051114;
+  --accent: #00c1ff;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+h1, h2, p, dl, dd, figure { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .work-scroll:focus-visible { outline: 3px solid #006b91; outline-offset: -3px; }
+hr { border: 0; border-top: 4px solid var(--border); margin: 0; }
+
+/* 2. Shared header */
+.site-header {
+  height: 85px;
+  padding: 20px clamp(24px, 3.333vw, 48px);
+  border-bottom: 4px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.site-header > a { align-self: center; }
+.site-header nav { display: flex; gap: 32px; }
+.site-header nav a {
+  width: 72px;
+  padding: 8px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.site-header nav a:hover { background: var(--text); color: var(--background); }
+
+/* 3. Landing page: header and left profile stay in place */
+.landing { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+.landing .site-header { flex-shrink: 0; }
+.landing-main { display: flex; flex: 1; min-height: 0; }
+.profile {
+  flex: 0 0 50%;
+  min-width: 0;
+  padding: 62px clamp(32px, 6.736vw, 97px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 6.25vh, 64px);
+  justify-content: flex-start;
+  border-right: 4px solid var(--border);
+}
+.profile h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: clamp(42px, 8.889vw, 128px);
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.position { color: var(--secondary); font-size: clamp(18px, 3.333vw, 48px); font-weight: 900; white-space: nowrap; }
+.accent-line { width: min(211px, 100%); height: 8px; flex-shrink: 0; background: var(--accent); }
+.contact { display: flex; flex-direction: column; gap: 20px; color: var(--secondary); }
+.contact > div { display: flex; align-items: center; gap: 32px; }
+.contact dt { width: 32px; flex-shrink: 0; }
+.contact dd { white-space: nowrap; }
+
+/* 4. Right panel: independent scroll */
+.work-scroll { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; scrollbar-width: none; }
+.work-scroll::-webkit-scrollbar { display: none; }
+.project-list { width: min(600px, 83.333%); margin: 0 auto; padding: 64px 0 80px; display: flex; flex-direction: column; gap: 48px; }
+.project-card a { display: flex; flex-direction: column; gap: 8px; }
+.project-card h2 { display: flex; align-items: center; gap: 20px; font-size: 24px; font-weight: 700; }
+.card-name { border-left: 2px solid var(--border); padding-left: 20px; }
+.project-card p { font-size: 16px; color: var(--secondary); }
+/* Temporary empty image slot: original Figma assets unavailable. */
+.image-placeholder { width: 100%; aspect-ratio: 600 / 362; border: 4px solid var(--border); background-color: #f7f7f7; }
+.project-card a:hover .image-placeholder { border-color: #00a0d5; }
+
+/* 5. Quick mail (visual demo only) */
+.quick-mail { width: min(600px, 83.333%); margin: 0 auto; padding: 80px 0 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.mail-heading h2 { font-size: 24px; font-weight: 700; }
+.mail-heading p { font-size: 12px; font-weight: 300; margin-top: 8px; }
+.mail-fields { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+.mail-fields input, .mail-fields textarea { width: 100%; background: transparent; border: 4px solid var(--border); border-radius: 0; color: var(--text); padding: 8px 12px; }
+.mail-fields textarea { height: 220px; resize: vertical; }
+.mail-fields ::placeholder { color: #677d83; opacity: 1; }
+.send { background: var(--accent); color: var(--background); border: 0; padding: 8px 12px; font-size: 24px; font-weight: 700; display: flex; gap: 12px; align-items: center; cursor: not-allowed; }
+
+/* 6. Project detail page: normal page scroll */
+.project-content { width: min(1250px, 86.806%); margin: 0 auto; padding: 62px 0 80px; display: flex; flex-direction: column; gap: 80px; }
+.project-heading { display: flex; flex-direction: column; gap: 16px; margin-bottom: -48px; }
+.project-heading p { color: var(--secondary); font-size: 32px; font-weight: 700; }
+.project-heading h1 { font-size: 80px; font-weight: 900; line-height: 1.1; }
+.project-content > .image-placeholder { aspect-ratio: 1250 / 755; }
+.project-info { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.project-info h2 { font-size: 32px; font-weight: 700; }
+.project-info p { width: 48%; color: var(--secondary); }
+.project-detail { display: flex; gap: 20px; align-items: flex-start; }
+.project-detail .image-placeholder { width: 63.68%; flex-shrink: 0; aspect-ratio: 796 / 481; }
+.project-detail p { flex: 1; color: var(--secondary); }
+.project-shorts { display: flex; gap: 18px; }
+.project-shorts figure { flex: 1; min-width: 0; }
+.project-shorts figcaption { margin-top: 8px; }
+.project-footer { display: flex; justify-content: space-between; align-items: center; }
+.project-footer a, .project-footer > span { display: flex; align-items: center; gap: 32px; }
+.project-footer > span { cursor: default; }
+
+/* Keep the fixed profile visible on shorter desktop screens. */
+@media (max-height: 850px) and (min-width: 801px) {
+  .profile { padding-top: 36px; padding-bottom: 20px; gap: 28px; }
+  .profile h1 { font-size: min(8.889vw, 12vh); line-height: 1.05; }
+  .position { font-size: min(3.333vw, 5vh); }
+  .contact { gap: 12px; }
+}
+/* 7. Shared responsive elements */
+.mobile-menu-toggle, .mobile-drawer, .landing-footer,
+.responsive-project-divider, .detail-mobile-copy { display: none; }
+
+/* The Figma image is a checkerboard placeholder, not a finished project. */
+.image-placeholder {
+  background-color: #f7f7f7;
+  background-image: conic-gradient(#e9e9e9 25%, #f7f7f7 0 50%, #e9e9e9 0 75%, #f7f7f7 0);
+  background-size: 80px 80px;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+}
+.menu-button span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -8px currentColor, 0 8px currentColor;
+}
+.close-button span { position: relative; width: 22px; height: 22px; }
+.close-button span::before, .close-button span::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close-button span::after { transform: rotate(-45deg); }
+.mobile-menu-toggle { display: none; }
+
+/* 8. Tablet portrait and medium screens.
+   Match the 768 x 1024 Figma frame; use normal page scrolling. */
+@media (max-width: 900px), (max-width: 1180px) and (orientation: portrait) {
+  html { scroll-padding-top: 76px; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--background);
+    height: 74px;
+    padding: 16px 40px;
+    align-items: center;
+  }
+  .site-header nav a { border-width: 2px; }
+  .landing { height: auto; overflow: visible; display: block; }
+  .landing-main { display: block; }
+  .profile {
+    width: 100%;
+    padding: 38px max(40px, calc((100% - 617px) / 2)) 64px;
+    gap: 48px;
+    border-right: 0;
+    border-bottom: 4px solid var(--border);
+  }
+  .position { order: -1; font-size: 24px; margin-bottom: -32px; }
+  .profile h1 {
+    display: block;
+    font-size: clamp(40px, 11.458vw, 88px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .accent-line { width: 224px; height: 5px; }
+  .contact {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: max-content max-content;
+    justify-content: space-between;
+    gap: 20px 28px;
+    font-size: 18px;
+  }
+  .work-scroll { overflow: visible; }
+  .project-list { width: min(668px, calc(100% - 100px)); padding: 64px 0 80px; gap: 48px; }
+  .quick-mail { width: min(600px, calc(100% - 80px)); padding: 80px 0; }
+  .landing-footer {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 64px;
+  }
+  .landing-footer a { display: flex; align-items: center; gap: 32px; }
+  .project-content { width: calc(100% - 80px); padding: 38px 0 80px; gap: 80px; }
+  .project-heading { gap: 16px; margin-bottom: -16px; }
+  .project-heading p { font-size: 24px; }
+  .project-heading h1 { font-size: 48px; }
+  .project-info h2 { flex: 0 0 34%; }
+  .project-info p { flex: 1; width: auto; }
+  .desktop-project-divider { display: none; }
+  .responsive-project-divider { display: block; }
+  .project-content hr { width: calc(100% + 80px); align-self: center; }
+  .project-detail .image-placeholder { width: calc((100% - 20px) / 2); }
+  .project-shorts { gap: 48px; }
+  .project-footer { padding: 0 12px; }
+}
+
+/* 9. Mobile phones: 375px design, flexible for narrower/wider devices. */
+@media (max-width: 599px) {
+  html { scroll-padding-top: 60px; }
+  body { font-size: 16px; }
+  .site-header { height: 58px; padding: 0 25px; font-size: 18px; }
+  .site-header nav { display: none; }
+  .mobile-menu-toggle { display: inline-flex; }
+  .profile { padding: 26px 26px 36px; gap: 20px; }
+  .position { font-size: 16px; font-weight: 500; margin-bottom: -12px; }
+  .profile h1 { font-size: clamp(26px, 9.6vw, 36px); font-weight: 700; line-height: 1.15; }
+  .accent-line { width: 104px; height: 5px; }
+  .contact { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .contact > div { gap: 20px; }
+  .contact > .contact-email, .contact > .contact-web { display: none; }
+  .project-list { width: calc(100% - 55px); padding: 28px 0 48px; gap: 48px; }
+  .project-card h2 { font-size: 18px; font-weight: 500; }
+  .project-card p { font-size: 14px; }
+  .image-placeholder { background-size: 40px 40px; }
+  .landing .mail-divider, .landing .quick-mail { display: none; }
+  .landing-footer { border-top: 4px solid var(--border); padding: 32px 0 48px; }
+  .project-content { width: calc(100% - 52px); padding: 26px 0 48px; gap: 48px; }
+  .project-heading { gap: 8px; margin-bottom: -36px; }
+  .project-heading p { font-size: 16px; font-weight: 500; }
+  .project-heading h1 { font-size: 36px; font-weight: 700; }
+  .project-info { flex-direction: column; gap: 16px; }
+  .project-info h2 { font-size: 24px; }
+  .project-info p, .project-detail p { font-size: 14px; }
+  .project-content hr { width: calc(100% + 52px); }
+  .project-detail { flex-direction: column; gap: 8px; }
+  .project-detail .image-placeholder { width: 100%; }
+  .detail-desktop-copy { display: none; }
+  .detail-mobile-copy { display: block; min-height: 64px; }
+  .project-shorts { flex-direction: column; gap: 32px; }
+  .project-shorts figure { display: flex; gap: 8px; align-items: flex-start; }
+  .project-shorts figure .image-placeholder { width: 68%; flex-shrink: 0; }
+  .project-shorts figure:first-child .image-placeholder { order: 1; }
+  .project-shorts figcaption { margin: 0; font-size: 14px; color: var(--secondary); flex: 1; min-width: 0; }
+  .project-footer { padding: 8px 0 0; gap: 10px; font-size: 16px; }
+  .project-footer a, .project-footer > span { gap: 16px; white-space: nowrap; }
+
+  /* 10. Slide-in modal, with built-in dialog focus handling. */
+  .mobile-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: min(280px, 100vw);
+    max-width: 100vw;
+    /* Fill the visible device height, including changes to the browser toolbar. */
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    animation: drawer-in 220ms ease-out;
+  }
+  .mobile-drawer::backdrop { background: rgba(3, 12, 14, 0.35); }
+  .drawer-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 58px;
+    flex-shrink: 0;
+    padding: 0 25px;
+    border-bottom: 4px solid var(--border);
+    background: var(--background);
+    z-index: 1;
+  }
+  .drawer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    gap: 48px;
+    padding: 30px 20px 48px 25px;
+  }
+  .main-page-link { align-self: flex-start; font-size: 18px; border-bottom: 2px solid var(--text); padding-bottom: 3px; }
+  .drawer-content > * { flex-shrink: 0; }
+  .drawer-content h2 { font-size: 18px; font-weight: 500; }
+  .drawer-info, .drawer-mail { display: flex; flex-direction: column; gap: 20px; }
+  .drawer-contacts { padding: 0; margin: 0; list-style: none; display: grid; gap: 16px; }
+  .drawer-contacts li { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--secondary); white-space: nowrap; }
+  .contact-icon {
+    width: 24px; height: 24px; flex-shrink: 0; border-radius: 8px;
+    background: var(--secondary); color: var(--background);
+    display: grid; place-items: center; position: relative;
+  }
+  .instagram::before { content: ""; width: 12px; height: 12px; border: 1.5px solid; border-radius: 4px; }
+  .instagram::after { content: ""; position: absolute; width: 5px; height: 5px; border: 1px solid; border-radius: 100%; }
+  .phone { font-size: 16px; }
+  .email::before { content: ""; width: 13px; height: 9px; border: 1.5px solid; border-radius: 2px; }
+  .email::after { content: ""; position: absolute; width: 8px; height: 8px; border: solid; border-width: 0 1.5px 1.5px 0; top: 5px; transform: rotate(45deg); }
+  .website::before { content: ""; width: 14px; height: 14px; border: 1.5px solid; border-radius: 100%; }
+  .website::after { content: ""; position: absolute; width: 5px; height: 14px; border: 1px solid; border-radius: 100%; }
+  .drawer-mail .mail-fields { gap: 20px; }
+  .drawer-mail input, .drawer-mail textarea { font-size: 12px; }
+  .drawer-mail textarea { height: 104px; resize: vertical; }
+  .drawer-mail .send { font-size: 16px; font-weight: 500; align-self: flex-start; }
+  body.menu-open { overflow: hidden; }
+  @keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+}
+
+/* Desktop landscape tablets keep the original two-column design. */
+@media (min-width: 901px) and (max-width: 1200px) and (orientation: landscape) {
+  .profile { padding-inline: clamp(32px, 5vw, 60px); }
+  .profile h1 { font-size: min(8.4vw, 12vh); }
+  .position { font-size: min(2.8vw, 5vh); }
+}
+
+/* Prevent overlap on extremely narrow phones. */
+@media (max-width: 350px) {
+  .site-header { padding-inline: 18px; }
+  .profile { padding-inline: 18px; }
+  .project-list, .project-content { width: calc(100% - 36px); }
+  .project-content hr { width: calc(100% + 36px); }
+  .project-footer { font-size: 14px; }
+  .project-footer a, .project-footer > span { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, .work-scroll { scroll-behavior: auto; }
+  .mobile-drawer[open] { animation: none; }
+}
+
+/* 11. DAY 47 — Project detail v1.2.
+   The 768px tablet Figma frame is the main reference. All rules are scoped
+   to the project page so the existing landing page is not restyled. */
+.project-v12 {
+  width: 100%;
+  padding: 64px 0 48px;
+  gap: 64px;
+}
+.project-v12 .project-overview {
+  width: min(1250px, calc(100% - 96px));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+.project-v12 .project-heading { margin: 0; gap: 12px; }
+.project-v12 .project-heading h1 { overflow-wrap: anywhere; }
+.project-v12 .project-info { width: 100%; gap: 0; }
+.project-v12 .project-info h2 { flex: 0 0 37.21%; }
+.project-v12 .project-info p { width: auto; flex: 1; min-width: 0; }
+.project-visual {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 4px solid var(--border);
+  aspect-ratio: 591 / 357;
+  background-color: #f7f7f7;
+  background-image: url("assets/project-placeholder.png");
+  background-size: 640px 640px;
+  background-repeat: repeat;
+  object-fit: cover;
+}
+.project-v12 .project-section-divider {
+  width: 100%;
+  height: 4px;
+  border: 0;
+  flex: 0 0 4px;
+  background: var(--border) url("assets/divider.svg") repeat-x left center;
+}
+.project-v12 .result-divider {
+  background-image: url("assets/divider-results.svg");
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  border: 0;
+  padding: 3px 0 4px;
+  color: var(--secondary);
+  background-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.text-link:hover { color: #006b91; }
+.project-v12 .go-to-result {
+  align-self: flex-start;
+  background: url("assets/result-underline.svg") no-repeat center bottom;
+  text-decoration: none;
+  min-width: 102px;
+}
+.project-v12 .more-detail {
+  align-self: flex-end;
+  background: url("assets/detail-underline.svg") no-repeat center bottom;
+  text-decoration: none;
+  min-width: 100px;
+}
+
+/* Step carousel: the next card peeks into the viewport, as in Figma.
+   The trailing padding also lets the last step align with the first. */
+.process-section {
+  --process-inset: max(48px, calc((100% - 1250px) / 2));
+  --step-width: clamp(512px, 55vw, 760px);
+  --step-gap: 64px;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.step-track {
+  display: flex;
+  width: 100%;
+  gap: var(--step-gap);
+  padding-inline-start: var(--process-inset);
+  padding-inline-end: max(0px, calc(100% - var(--step-width) - var(--process-inset)));
+  padding-block: 3px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--process-inset);
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+.step-track::-webkit-scrollbar { display: none; }
+.step-card {
+  flex: 0 0 var(--step-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-snap-align: start;
+}
+.step-visual { aspect-ratio: 512 / 309; }
+.step-info { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.step-copy { display: flex; flex-direction: column; gap: 12px; }
+.step-copy h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+.step-number { min-width: 88px; white-space: nowrap; }
+.step-divider { display: block; flex: 0 0 auto; }
+.step-copy p { min-height: 4.5em; color: var(--text); line-height: 1.35; }
+.step-info .more-detail { margin-top: auto; }
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: min(calc(100% - 52px), 1250px);
+  margin-inline: auto;
+  gap: 10px;
+}
+.carousel-controls button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.carousel-controls .carousel-arrow,
+.carousel-controls .carousel-auto {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(14, 43, 51, 0.40);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.carousel-controls .carousel-arrow:hover,
+.carousel-controls .carousel-auto:hover {
+  background-color: rgba(14, 43, 51, 0.09);
+  border-color: var(--secondary);
+}
+.carousel-controls button:focus-visible { outline: 2px solid #006b91; outline-offset: 2px; }
+.carousel-chevron { display: block; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; }
+.carousel-chevron-prev { transform: translateX(1px) rotate(135deg); }
+.carousel-chevron-next { transform: translateX(-1px) rotate(-45deg); }
+
+.step-pagination { display: flex; gap: 2px; align-items: center; }
+.step-pagination button { width: 26px; height: 34px; }
+.step-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.54;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+.step-pagination button[aria-current="step"] .step-dot {
+  background: var(--secondary);
+  opacity: 1;
+}
+.step-pagination button:hover .step-dot { opacity: 1; }
+
+/* Play/Pause icons are pure CSS: no visible text, number, or Unicode glyph. */
+.carousel-playback-icon { position: relative; display: block; width: 12px; height: 14px; }
+.carousel-auto[data-playing="true"] .carousel-playback-icon::before,
+.carousel-auto[data-playing="true"] .carousel-playback-icon::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.carousel-auto[data-playing="true"] .carousel-playback-icon::before { left: 2px; }
+.carousel-auto[data-playing="true"] .carousel-playback-icon::after { right: 2px; }
+.carousel-auto[data-playing="false"] .carousel-playback-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+.step-track:focus-visible, .text-link:focus-visible {
+  outline: 3px solid #006b91;
+  outline-offset: -3px;
+}
+
+/* Two alternating final-result rows with edge-aligned images. */
+.results-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 92px;
+  scroll-margin-top: 24px;
+}
+.result-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+.result-row .result-visual {
+  flex: 1 1 0;
+  aspect-ratio: 411 / 248;
+  border-left: 0;
+}
+.result-copy {
+  flex: 0 0 38%;
+  min-width: 0;
+  padding-inline: clamp(16px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.result-copy h2 { font-size: 24px; font-weight: 700; }
+.result-copy p { line-height: 1.35; overflow-wrap: anywhere; }
+.result-row-reversed { flex-direction: row-reverse; }
+.result-row-reversed .result-visual {
+  border-left: 4px solid var(--border);
+  border-right: 0;
+}
+.project-v12-footer { width: min(1250px, calc(100% - 106px)); margin-inline: auto; }
+.project-v12-footer .top-arrow { transform: rotate(-90deg); }
+
+/* More Detail: one reusable, centered modal; the content is deliberately
+   a placeholder until real project records and the internal UI are designed. */
+.step-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(588px, calc(100vw - 32px));
+  max-width: none;
+  height: min(1296px, calc(100vh - 64px));
+  height: min(1296px, calc(100dvh - 64px));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--text);
+  overflow: hidden;
+}
+.step-dialog[open] { display: flex; flex-direction: column; }
+.step-dialog::backdrop { background: rgba(3, 12, 14, 0.55); }
+.step-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--border);
+  flex: 0 0 auto;
+}
+.step-dialog-header h2 { font-size: clamp(16px, 3vw, 24px); line-height: 1.25; }
+.step-dialog-header .close-button { flex-shrink: 0; width: 40px; height: 40px; }
+.step-dialog-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px 24px;
+  text-align: center;
+}
+.detail-placeholder { margin: auto 0 12px; font-weight: 900; font-size: clamp(28px, 5vw, 48px); }
+.detail-note { margin: 0 0 auto; font-size: 16px; color: var(--secondary); }
+.project-page.detail-open { overflow: hidden; }
+
+@media (max-width: 900px), (max-width: 1180px) and (orientation: portrait) {
+  .project-v12 { width: 100%; padding: 64px 0 48px; gap: 64px; }
+  .project-v12 .project-overview { width: calc(100% - 80px); }
+  .project-v12 .project-info h2 { flex: 0 0 37.21%; }
+  .process-section {
+    --process-inset: 64px;
+    --step-width: min(512px, 66.6667vw);
+    --step-gap: 64px;
+  }
+  .result-copy { flex-basis: 38%; padding-inline: 16px; }
+  .results-section { scroll-margin-top: 18px; }
+  .project-v12-footer { padding: 0; }
+}
+@media (max-width: 599px) {
+  .project-v12 { width: 100%; padding: 26px 0 48px; gap: 40px; }
+  .project-v12 .project-overview { width: calc(100% - 52px); gap: 16px; }
+  .project-v12 .project-heading { gap: 8px; }
+  .project-v12 .project-info { gap: 12px; }
+  .project-v12 .project-info h2 { flex: 0 0 auto; }
+  .project-v12 .project-info p { width: 100%; }
+  .project-visual { background-size: 320px 320px; }
+  .process-section {
+    --process-inset: 26px;
+    --step-width: calc(100vw - 58px);
+    --step-gap: 16px;
+    gap: 20px;
+  }
+  .step-copy h3 { gap: 8px; font-size: 18px; }
+  .step-number { min-width: auto; }
+  .step-copy p, .result-copy p { font-size: 14px; }
+  .step-pagination { gap: 0; }
+  .carousel-controls { gap: 8px; }
+  .results-section { gap: 40px; scroll-margin-top: 12px; }
+  .result-row, .result-row-reversed { flex-direction: column; gap: 16px; padding-inline: 26px; }
+  .result-row .result-visual, .result-row-reversed .result-visual {
+    flex: 0 0 auto;
+    width: 100%;
+    border: 4px solid var(--border);
+  }
+  .result-copy { width: 100%; padding: 0; gap: 8px; }
+  .result-copy h2 { font-size: 20px; }
+  .project-v12-footer { width: calc(100% - 52px); }
+  .step-dialog { height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+  .step-dialog-header { padding: 12px 16px; }
+}
+@media (max-width: 350px) {
+  .project-v12 .project-overview, .project-v12-footer { width: calc(100% - 36px); }
+  .process-section { --process-inset: 18px; --step-width: calc(100vw - 44px); }
+  .result-row, .result-row-reversed { padding-inline: 18px; }
+  .carousel-controls { width: calc(100% - 36px); }
+}
