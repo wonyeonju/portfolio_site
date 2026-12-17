@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 1 | Won Yeonju</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <a href="index.html">Won Yeonju</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#info">Info</a>
+      <a href="index.html#mail">Mail</a>
+    </nav>
+    <button class="icon-button menu-button mobile-menu-toggle" type="button" aria-label="Open category menu" aria-controls="mobile-menu" aria-expanded="false"><span aria-hidden="true"></span></button>
+  </header>
+  <main class="project-content project-v12">
+    <!-- Project overview: the existing header and visual style are retained. -->
+    <section class="project-overview" aria-label="Project overview">
+      <div class="project-heading">
+        <p>Project 1</p>
+        <h1>Name</h1>
+      </div>
+      <div class="project-visual overview-visual" role="img" aria-label="Main project image placeholder"></div>
+      <section class="project-info">
+        <h2>Keyword</h2>
+        <p>This is a section for the explanation for the project 1.<br>.<br>.<br>.<br>.<br>.</p>
+      </section>
+      <a class="text-link go-to-result" href="#results">Go to Result</a>
+    </section>
+    <hr class="project-section-divider">
+    <!-- Process: a horizontally scrollable carousel with four placeholder steps. -->
+    <section class="process-section" id="process" aria-label="Project process" aria-roledescription="carousel">
+      <div class="step-track" id="step-track" tabindex="0" aria-label="Project steps. Scroll horizontally or use arrow keys.">
+      <article class="step-card" aria-label="Step 1" data-step="1">
+        <div class="project-visual step-visual" role="img" aria-label="Step 1 image placeholder"></div>
+        <div class="step-info">
+          <div class="step-copy">
+            <h3><span class="step-number">Step 1</span><img class="step-divider" src="assets/step-divider.svg" alt=""><span>Research</span></h3>
+            <p>Identify user needs and collect initial evidence.</p>
+          </div>
+          <button class="text-link more-detail" type="button" data-detail="1" aria-haspopup="dialog" aria-controls="step-detail" aria-label="More Detail for Step 1">More Detail</button>
+        </div>
+      </article>
+      <article class="step-card" aria-label="Step 2" data-step="2">
+        <div class="project-visual step-visual" role="img" aria-label="Step 2 image placeholder"></div>
+        <div class="step-info">
+          <div class="step-copy">
+            <h3><span class="step-number">Step 2</span><img class="step-divider" src="assets/step-divider.svg" alt=""><span>Define</span></h3>
+            <p>Organize findings and define the main problem.</p>
+          </div>
+          <button class="text-link more-detail" type="button" data-detail="2" aria-haspopup="dialog" aria-controls="step-detail" aria-label="More Detail for Step 2">More Detail</button>
+        </div>
+      </article>
+      <article class="step-card" aria-label="Step 3" data-step="3">
+        <div class="project-visual step-visual" role="img" aria-label="Step 3 image placeholder"></div>
+        <div class="step-info">
+          <div class="step-copy">
+            <h3><span class="step-number">Step 3</span><img class="step-divider" src="assets/step-divider.svg" alt=""><span>Design</span></h3>
+            <p>Explore alternatives and build a prototype.</p>
+          </div>
+          <button class="text-link more-detail" type="button" data-detail="3" aria-haspopup="dialog" aria-controls="step-detail" aria-label="More Detail for Step 3">More Detail</button>
+        </div>
+      </article>
+      <article class="step-card" aria-label="Step 4" data-step="4">
+        <div class="project-visual step-visual" role="img" aria-label="Step 4 image placeholder"></div>
+        <div class="step-info">
+          <div class="step-copy">
+            <h3><span class="step-number">Step 4</span><img class="step-divider" src="assets/step-divider.svg" alt=""><span>Validate</span></h3>
+            <p>Review the prototype and record improvements.</p>
+          </div>
+          <button class="text-link more-detail" type="button" data-detail="4" aria-haspopup="dialog" aria-controls="step-detail" aria-label="More Detail for Step 4">More Detail</button>
+        </div>
+      </article>
+      </div>
+      <div class="carousel-controls" aria-label="Step navigation">
+        <button class="carousel-arrow" type="button" data-step-prev aria-label="Previous step" aria-controls="step-track"><span class="carousel-chevron carousel-chevron-prev" aria-hidden="true"></span></button>
+        <div class="step-pagination" aria-label="Select a step">
+          <button type="button" data-step-index="0" aria-label="Go to Step 1" aria-current="step"><span class="step-dot" aria-hidden="true"></span></button>
+          <button type="button" data-step-index="1" aria-label="Go to Step 2"><span class="step-dot" aria-hidden="true"></span></button>
+          <button type="button" data-step-index="2" aria-label="Go to Step 3"><span class="step-dot" aria-hidden="true"></span></button>
+          <button type="button" data-step-index="3" aria-label="Go to Step 4"><span class="step-dot" aria-hidden="true"></span></button>
+        </div>
+        <button class="carousel-arrow" type="button" data-step-next aria-label="Next step" aria-controls="step-track"><span class="carousel-chevron carousel-chevron-next" aria-hidden="true"></span></button>
+        <button class="carousel-auto" type="button" data-carousel-auto data-playing="true" aria-label="Pause automatic carousel"><span class="carousel-playback-icon" aria-hidden="true"></span></button>
+      </div>
+    </section>
+    <hr class="project-section-divider result-divider">
+    <!-- Results: a separate destination for the overview's Go to Result link. -->
+    <section class="results-section" id="results" aria-label="Final results" tabindex="-1">
+      <article class="result-row">
+        <div class="project-visual result-visual" role="img" aria-label="Result 1 image placeholder"></div>
+        <div class="result-copy">
+          <h2>Result 1</h2>
+          <p>Explanation<br>up to 4 sentences</p>
+        </div>
+      </article>
+      <article class="result-row result-row-reversed">
+        <div class="project-visual result-visual" role="img" aria-label="Result 2 image placeholder"></div>
+        <div class="result-copy">
+          <h2>Result 2</h2>
+          <p>Explanation<br>up to 4 sentences</p>
+        </div>
+      </article>
+    </section>
+    <hr class="project-section-divider">
+    <footer class="project-footer project-v12-footer">
+      <!-- Project-specific pages and Next Project remain out of scope. -->
+      <span aria-disabled="true">Next Project <img src="assets/arrow-next.svg" alt=""></span>
+      <a href="#top">Back to Top <img class="top-arrow" src="assets/arrow-top.svg" alt=""></a>
+    </footer>
+  </main>
+
+  <!-- Step details: sample content for DAY 48 flow verification, not actual project records. -->
+  <dialog id="step-detail" class="step-dialog" aria-labelledby="step-dialog-title">
+    <div class="step-dialog-header">
+      <h2 id="step-dialog-title" tabindex="-1">Step 1 — Research</h2>
+      <button class="icon-button close-button" type="button" data-close-detail aria-label="Close step details"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="step-dialog-body" tabindex="0" role="region" aria-label="Step detail content">
+      <p class="detail-sample">Sample content — not actual project records.</p>
+      <section>
+        <h3>Activity</h3>
+        <p id="detail-activity"></p>
+      </section>
+      <section>
+        <h3>Decision</h3>
+        <p id="detail-decision"></p>
+      </section>
+      <section>
+        <h3>Output</h3>
+        <p id="detail-output"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Mobile category menu: the same component appears on both pages. -->
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="Category menu">
+    <div class="drawer-header">
+      <button class="icon-button close-button" type="button" data-close-menu aria-label="Close menu"><span aria-hidden="true"></span></button>
+      <button class="icon-button menu-button" type="button" data-close-menu aria-label="Close category menu"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="drawer-content">
+      <a class="main-page-link" href="index.html#top">← To Main Page</a>
+      <section class="drawer-info" aria-label="Info">
+        <h2>Info</h2>
+        <ul class="drawer-contacts">
+          <li><span class="contact-icon instagram" aria-hidden="true"></span>@your.username</li>
+          <li><span class="contact-icon phone" aria-hidden="true">☎</span>+82 10-xxxx-xxxx</li>
+          <li><span class="contact-icon email" aria-hidden="true"></span>hello@example.com</li>
+          <li><span class="contact-icon website" aria-hidden="true"></span>www.example.com</li>
+        </ul>
+      </section>
+      <section class="drawer-mail" aria-label="Quick Mail">
+        <h2>Let’s Work Together!</h2>
+        <div class="mail-fields">
+          <input type="email" aria-label="Your email address" placeholder="Your@email.com">
+          <textarea aria-label="Your message" placeholder="Your Message"></textarea>
+        </div>
+        <button class="send" type="button" disabled title="Demo only: email sending is not connected">Send <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
