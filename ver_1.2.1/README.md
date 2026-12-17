@@ -1,4 +1,4 @@
-# Portfolio — ver_1.2 (DAY 47)
+# Portfolio — ver_1.2.1 (DAY 47)
 
 ## 구현 범위
 - 기존 ver_1.1 랜딩 페이지 및 모바일 메뉴 유지
